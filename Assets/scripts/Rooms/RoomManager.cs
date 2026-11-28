@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using System;
+using UnityEngine.SceneManagement;
 
 public class RoomManager : MonoBehaviour
 {
@@ -30,7 +31,7 @@ public class RoomManager : MonoBehaviour
     [SerializeField]
     private int roomCounter = 0, roomCountCap, levelCounter, baseRoomCountMinimum = 5, levelMulptiplier = 3;
 
-    private bool hasEndRoomSpawned = false;
+    private bool hasEndRoomSpawned = false, isTutorial = false;
 
     
 
@@ -73,15 +74,30 @@ public class RoomManager : MonoBehaviour
         levelCounter = runDataValues.levelCount;
 
         roomCountCap = levelCounter < 1 ? baseRoomCountMinimum : (levelCounter - 1) * levelMulptiplier + baseRoomCountMinimum;
+        
     }
 
     void Start()
     {
-        for(int i=0; i<2; i++)
+        if (SceneManager.GetActiveScene().name == "tutorial")
         {
-            GenerateRoom();
+            isTutorial = true;
+        }
+        else
+        {
+            isTutorial = false;
         }
 
+
+
+
+        if (!isTutorial)
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                GenerateRoom();
+            }
+        }
         
     }
 
@@ -91,7 +107,11 @@ public class RoomManager : MonoBehaviour
         CheckCurrentRoom();
         Vector3 floorPos = currentRoom.transform.GetChild(1).position;
         CameraManager.instance.SetMinimumCameraHeight(floorPos.y);
-        DeathFloor.instance.SetFloorPosition(floorPos.y);
+        if(!isTutorial)
+        {
+            DeathFloor.instance.SetFloorPosition(floorPos.y);
+        }
+        
     }
 
     public void GenerateRoom()
