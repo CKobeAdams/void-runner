@@ -21,7 +21,7 @@ public class ItemManager : MonoBehaviour
 
     [SerializeField]
     private float itemTempBoostSpeed = 0, boostSpeedDecayTime = 1.5f/*units a second*/, 
-        boostDecayStartTimer = 1f, boostTimeCounter = 0f;
+        boostDecayStartTimer = 1f, boostTimeCounter = 0f, jumpHeightIncrease;
 
     private float fermentedJacketTimer, fermentedJacketCounter;
 
@@ -38,9 +38,10 @@ public class ItemManager : MonoBehaviour
     public static event EventHandler PlayerKillsEnemy;
     public static event EventHandler FlipOut360;
     public static event EventHandler PlayerTakesDamage;
+    public static event EventHandler StatAdjustments;
 
     [SerializeField]
-    private ItemParent item_HeartRefill, item_JockStrap, item_FermentedJacket, item_EMG;
+    private ItemParent item_ClamFeather, item_PneumaticStlits, item_KangarooLigament, item_HeartRefill, item_JockStrap, item_FermentedJacket, item_EMG;
 
 
 
@@ -57,11 +58,15 @@ public class ItemManager : MonoBehaviour
         masterEventList.Add(PlayerKillsEnemy);
         masterEventList.Add(FlipOut360);
         masterEventList.Add(PlayerTakesDamage);
+        masterEventList.Add(StatAdjustments);
 
         masterItemList.Add(item_HeartRefill);
         masterItemList.Add(item_JockStrap);
         masterItemList.Add(item_EMG);
         masterItemList.Add(item_FermentedJacket);
+        masterItemList.Add(item_KangarooLigament);
+        masterItemList.Add(item_ClamFeather);
+        masterItemList.Add(item_PneumaticStilts);
 
         
     }
@@ -74,6 +79,9 @@ public class ItemManager : MonoBehaviour
         }
 
         PlayerTakesDamage += BreakBeerShield;
+        StatAdjustments?.Invoke();
+
+        
     }
 
     // Update is called once per frame
