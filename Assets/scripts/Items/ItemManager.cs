@@ -41,7 +41,7 @@ public class ItemManager : MonoBehaviour
     public static event EventHandler StatAdjustments;
 
     [SerializeField]
-    private ItemParent item_ClamFeather, item_PneumaticStlits, item_KangarooLigament, item_HeartRefill, item_JockStrap, item_FermentedJacket, item_EMG;
+    private ItemParent item_ClamFeather, item_PneumaticStilts, item_KangarooLigament, item_HeartRefill, item_JockStrap, item_FermentedJacket, item_EMG;
 
 
 
